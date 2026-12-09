@@ -1,3 +1,32 @@
 plugins {
-    id 'com.android.application' version '9.5.3' apply false
+    id 'com.android.application'
+}
+
+def defaultPortalUrl = 'https://script.google.com/macros/s/AKfycbxd889o4nDIZ5B2ANIaHBgs-YWmh4yaR85_fzXP_70eQQEAf5R_qmpfTlmOsMjgdi5kCw/exec'
+def configuredPortalUrl = providers.gradleProperty('productionPortalUrl')
+        .getOrElse(providers.environmentVariable('PRODUCTION_PORTAL_URL').getOrElse(''))
+def portalUrl = configuredPortalUrl.trim() ? configuredPortalUrl.trim() : defaultPortalUrl
+
+android {
+    namespace 'com.triovision.productionportal'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+
+    defaultConfig {
+        applicationId 'com.triovision.productionportal'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        buildConfigField 'String', 'PORTAL_URL', '"' + portalUrl.replace('\\', '\\\\').replace('"', '\\"') + '"'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
 }
