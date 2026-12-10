@@ -1,5 +1,5 @@
 plugins {
-    id 'com.android.application' version '9.5.3' apply false
+    id 'com.android.application'
 }
 
 def defaultPortalUrl = 'https://script.google.com/macros/s/AKfycbxd889o4nDIZ5B2ANIaHBgs-YWmh4yaR85_fzXP_70eQQEAf5R_qmpfTlmOsMjgdi5kCw/exec'
